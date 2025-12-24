@@ -6,7 +6,7 @@ KERNELNAME:=Image dtbs
 FEATURES+=pwm source-only
 
 DEFAULT_PACKAGES += \
-	kmod-airoha-eth kmod-dsa-mt7530-mmio uboot-envtools
+	kmod-airoha-eth kmod-dsa-mt7530-mmio uboot-envtools autocore wpad-openssl
 
 define Target/Description
 	Build firmware images for Airoha an7581 ARM based boards.
