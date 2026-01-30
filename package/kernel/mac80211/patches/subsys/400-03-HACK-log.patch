@@ -1,0 +1,52 @@
+--- a/net/mac80211/eht.c
++++ b/net/mac80211/eht.c
+@@ -138,6 +138,7 @@ ieee80211_send_eml_op_mode_notif(struct
+ 	memcpy(mgmt->u.action.u.eml_omn.variable,
+ 	       req->u.action.u.eml_omn.variable, opt_len);
+ 
++	printk("[%s-%d] %pM -> %pM\n", __func__, __LINE__, mgmt->sa, mgmt->da);
+ 	ieee80211_tx_skb(sdata, skb);
+ }
+ 
+@@ -161,6 +162,8 @@ void ieee80211_rx_eml_op_mode_notif(stru
+ 	if (!ieee80211_vif_is_mld(&sdata->vif))
+ 		return;
+ 
++	printk("[%s-%d] %pM -> %pM LINK-ID:%d\n", __func__, __LINE__, mgmt->sa, mgmt->da, status->link_id);
++
+ 	/* eMLSR and eMLMR can't be enabled at the same time */
+ 	if ((control & IEEE80211_EML_CTRL_EMLSR_MODE) &&
+ 	    (control & IEEE80211_EML_CTRL_EMLMR_MODE))
+@@ -181,6 +184,7 @@ void ieee80211_rx_eml_op_mode_notif(stru
+ 	if (!sta)
+ 		return;
+ 
++	printk("[%s-%d] %pM -> %pM LINK-ID:%d\n", __func__, __LINE__, mgmt->sa, mgmt->da, status->link_id);
+ 	if (control & IEEE80211_EML_CTRL_EMLSR_MODE) {
+ 		u8 emlsr_param_update_len;
+ 
+@@ -195,6 +199,7 @@ void ieee80211_rx_eml_op_mode_notif(stru
+ 		emlsr_param_update_len =
+ 			!!(control & IEEE80211_EML_CTRL_EMLSR_PARAM_UPDATE);
+ 
++		printk("[%s-%d] %pM -> %pM LINK-ID:%d EMLSR OPT-LEN:%d\n", __func__, __LINE__, mgmt->sa, mgmt->da, status->link_id, opt_len);
+ 		if (skb->len < len + opt_len + emlsr_param_update_len)
+ 			return;
+ 
+@@ -223,6 +228,8 @@ void ieee80211_rx_eml_op_mode_notif(stru
+ 						trans_delay,
+ 						IEEE80211_EML_CAP_EMLSR_TRANSITION_DELAY);
+ 		}
++
++		printk("[%s-%d] %pM -> %pM LINK-ID:%d STA-EML-CAP:%x\n", __func__, __LINE__, mgmt->sa, mgmt->da, status->link_id, sta->sta.eml_cap);
+ 	}
+ 
+ 	if (control & IEEE80211_EML_CTRL_EMLMR_MODE) {
+@@ -272,6 +279,7 @@ void ieee80211_rx_eml_op_mode_notif(stru
+ 			return;
+ 	}
+ 
++	printk("[%s-%d] %pM -> %pM LINK-ID:%d LINK-BITMAP:%04x OPT-LEN:%d\n", __func__, __LINE__, mgmt->sa, mgmt->da, status->link_id, eml_params.link_bitmap, opt_len);
+ 	if (drv_set_eml_op_mode(sdata, &sta->sta, &eml_params))
+ 		return;
+ 
