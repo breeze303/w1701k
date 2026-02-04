@@ -18,8 +18,6 @@ Signed-off-by: Lorenzo Bianconi <lorenzo@kernel.org>
  mt7996/mt7996.h   |  4 ++++
  4 files changed, 84 insertions(+)
 
-diff --git a/mt76_connac_mcu.h b/mt76_connac_mcu.h
-index 8d59cf43..44697498 100644
 --- a/mt76_connac_mcu.h
 +++ b/mt76_connac_mcu.h
 @@ -628,6 +628,13 @@ struct sta_rec_tx_proc {
@@ -52,11 +50,9 @@ index 8d59cf43..44697498 100644
  	STA_REC_HDR_TRANS = 0x2B,
  	STA_REC_MAX_NUM
  };
-diff --git a/mt7996/main.c b/mt7996/main.c
-index 1c63d4d4..bc3df444 100644
 --- a/mt7996/main.c
 +++ b/mt7996/main.c
-@@ -2311,6 +2311,21 @@ mt7996_reconfig_complete(struct ieee80211_hw *hw,
+@@ -2367,6 +2367,21 @@ mt7996_reconfig_complete(struct ieee8021
  					     MT7996_WATCHDOG_TIME);
  }
  
@@ -78,18 +74,16 @@ index 1c63d4d4..bc3df444 100644
  const struct ieee80211_ops mt7996_ops = {
  	.add_chanctx = mt76_add_chanctx,
  	.remove_chanctx = mt76_remove_chanctx,
-@@ -2373,4 +2388,5 @@ const struct ieee80211_ops mt7996_ops = {
+@@ -2430,4 +2445,5 @@ const struct ieee80211_ops mt7996_ops =
  	.change_vif_links = mt7996_change_vif_links,
  	.change_sta_links = mt7996_mac_sta_change_links,
  	.reconfig_complete = mt7996_reconfig_complete,
 +	.set_eml_op_mode = mt7996_set_eml_op_mode,
  };
-diff --git a/mt7996/mcu.c b/mt7996/mcu.c
-index 14a88ef7..2197fe56 100644
 --- a/mt7996/mcu.c
 +++ b/mt7996/mcu.c
-@@ -1170,6 +1170,61 @@ out:
- 				     MCU_WMWA_UNI_CMD(BSS_INFO_UPDATE), true);
+@@ -1302,6 +1302,61 @@ int mt7996_mcu_set_protection(struct mt7
+ 				     MCU_WM_UNI_CMD(BSS_INFO_UPDATE), true);
  }
  
 +int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *dev,
@@ -150,11 +144,9 @@ index 14a88ef7..2197fe56 100644
  int mt7996_mcu_set_timing(struct mt7996_phy *phy, struct ieee80211_vif *vif,
  			  struct ieee80211_bss_conf *link_conf)
  {
-diff --git a/mt7996/mt7996.h b/mt7996/mt7996.h
-index 195e8ab7..05c0bc85 100644
 --- a/mt7996/mt7996.h
 +++ b/mt7996/mt7996.h
-@@ -867,6 +867,10 @@ int mt7996_mcu_wtbl_update_hdr_trans(struct mt7996_dev *dev,
+@@ -875,6 +875,10 @@ int mt7996_mcu_wtbl_update_hdr_trans(str
  				     struct mt7996_vif_link *link,
  				     struct mt7996_sta_link *msta_link);
  int mt7996_mcu_cp_support(struct mt7996_dev *dev, u8 mode);
@@ -165,6 +157,3 @@ index 195e8ab7..05c0bc85 100644
  #ifdef CONFIG_MAC80211_DEBUGFS
  void mt7996_sta_add_debugfs(struct ieee80211_hw *hw, struct ieee80211_vif *vif,
  			    struct ieee80211_sta *sta, struct dentry *dir);
--- 
-2.52.0
-

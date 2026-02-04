@@ -1,6 +1,6 @@
 --- a/mt7996/init.c
 +++ b/mt7996/init.c
-@@ -136,7 +136,7 @@ static ssize_t mt7996_thermal_temp_store
+@@ -150,7 +150,7 @@ static ssize_t mt7996_thermal_temp_store
  	     val > phy->throttle_temp[MT7996_MAX_TEMP_IDX] - 10) ||
  	    (i - 1 == MT7996_MAX_TEMP_IDX &&
  	     val - 10 < phy->throttle_temp[MT7996_CRIT_TEMP_IDX])) {
@@ -9,7 +9,7 @@
  			"temp1_max shall be 10 degrees higher than temp1_crit.");
  		mutex_unlock(&phy->dev->mt76.mutex);
  		return -EINVAL;
-@@ -1156,7 +1156,7 @@ static int mt7996_variant_fem_init(struc
+@@ -1200,7 +1200,7 @@ static int mt7996_variant_fem_init(struc
  		adie_idx = (val & MT_PAD_GPIO_ADIE_SINGLE) ? 0 : 1;
  		adie_comb = u32_get_bits(val, MT_PAD_GPIO_ADIE_COMB_7992);
  	} else {
@@ -18,7 +18,7 @@
  		adie_comb = u32_get_bits(val, MT_PAD_GPIO_ADIE_COMB);
  	}
  
-@@ -1182,6 +1182,12 @@ static int mt7996_variant_fem_init(struc
+@@ -1226,6 +1226,12 @@ static int mt7996_variant_fem_init(struc
  	else
  		dev->var.fem = MT7996_FEM_EXT;
  
