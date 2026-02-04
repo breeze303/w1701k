@@ -1,6 +1,6 @@
 --- a/drivers/pci/controller/pcie-mediatek-gen3.c
 +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -201,6 +201,7 @@ struct mtk_pcie_irq {
+@@ -218,6 +218,7 @@ struct mtk_pcie_irq {
   * @max_link_width: PCIe slot max supported link width
   * @wifi_reset: reset pin for WIFI chip
   * @wifi_reset_delay_ms: delay time for WIFI chip reset
@@ -8,7 +8,7 @@
   * @irq: PCIe controller interrupt number
   * @num_irqs: PCIe irqs count
   * @irqs: PCIe controller interrupts information
-@@ -228,6 +229,7 @@ struct mtk_gen3_pcie {
+@@ -245,6 +246,7 @@ struct mtk_gen3_pcie {
  
  	struct gpio_desc *wifi_reset;
  	u32 wifi_reset_delay_ms;
@@ -16,7 +16,7 @@
  
  	int irq;
  	int num_irqs;
-@@ -492,10 +494,11 @@ static int mtk_pcie_startup_port(struct
+@@ -542,10 +544,11 @@ static int mtk_pcie_startup_port(struct
  	val |= PCIE_DISABLE_DVFSRC_VLT_REQ;
  	writel_relaxed(val, pcie->base + PCIE_MISC_CTRL_REG);
  
@@ -28,8 +28,8 @@
 +		msleep(pcie->wifi_deassert_delay_ms);
  	}
  
- 	/* Assert all reset signals */
-@@ -1202,16 +1202,31 @@ static int mtk_pcie_parse_port(struct mt
+ 	/*
+@@ -1202,16 +1205,31 @@ static int mtk_pcie_parse_port(struct mt
  	if (!ret) {
  		pcie->wifi_reset = devm_gpiod_get_optional(dev, "wifi-reset",
  							   GPIOD_OUT_LOW);
@@ -51,7 +51,7 @@
 +				return ret;
 +			}
  		}
-
+ 
  	}
  
 +	ret = of_property_read_u32(dev->of_node, "wifi-deassert-msleep",
@@ -60,5 +60,6 @@
 +	if (ret)
 +		pcie->wifi_deassert_delay_ms = 0;
 +
-	return 0;
+ 	return 0;
  }
+ 

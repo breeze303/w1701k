@@ -4,7 +4,7 @@
 
 --- a/include/linux/soc/airoha/airoha_offload.h
 +++ b/include/linux/soc/airoha/airoha_offload.h
-@@ -71,12 +71,12 @@ static inline void airoha_ppe_dev_check_skb(struct airoha_ppe_dev *dev,
+@@ -71,12 +71,12 @@ static inline void airoha_ppe_dev_check_
  #define NPU_RX1_DESC_NUM	512
  
  /* CTRL */

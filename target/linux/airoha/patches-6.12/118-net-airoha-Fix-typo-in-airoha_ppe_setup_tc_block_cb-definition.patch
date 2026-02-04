@@ -4,7 +4,7 @@
 
 --- a/include/linux/soc/airoha/airoha_offload.h
 +++ b/include/linux/soc/airoha/airoha_offload.h
-@@ -52,8 +52,8 @@ static inline void airoha_ppe_put_dev(struct airoha_ppe_dev *dev)
+@@ -52,8 +52,8 @@ static inline void airoha_ppe_put_dev(st
  {
  }
  
