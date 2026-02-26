@@ -33,7 +33,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  #include <linux/of_pci.h>
  #include <linux/pci.h>
  #include <linux/phy/phy.h>
-@@ -213,6 +216,8 @@ struct mtk_pcie_irq {
+@@ -221,6 +224,8 @@ struct mtk_pcie_irq {
   * @clks: PCIe clocks
   * @num_clks: PCIe clocks count for this port
   * @max_link_width: PCIe slot max supported link width
@@ -42,7 +42,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
   * @irq: PCIe controller interrupt number
   * @num_irqs: PCIe irqs count
   * @irqs: PCIe controller interrupts information
-@@ -238,6 +243,9 @@ struct mtk_gen3_pcie {
+@@ -246,6 +251,9 @@ struct mtk_gen3_pcie {
  	int num_clks;
  	int max_link_width;
  
@@ -52,7 +52,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	int irq;
  	int num_irqs;
  	struct mtk_pcie_irq *irqs;
-@@ -534,6 +542,12 @@ static int mtk_pcie_startup_port(struct
+@@ -547,6 +555,12 @@ static int mtk_pcie_startup_port(struct
  	val |= PCIE_DISABLE_DVFSRC_VLT_REQ;
  	writel_relaxed(val, pcie->base + PCIE_MISC_CTRL_REG);
  
@@ -65,7 +65,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	/*
  	 * Airoha EN7581 has a hw bug asserting/releasing PCIE_PE_RSTB signal
  	 * causing occasional PCIe link down. In order to overcome the issue,
-@@ -1183,6 +1197,21 @@ static int mtk_pcie_parse_port(struct mt
+@@ -1196,6 +1210,21 @@ static int mtk_pcie_parse_port(struct mt
  		return ret;
  	}
  

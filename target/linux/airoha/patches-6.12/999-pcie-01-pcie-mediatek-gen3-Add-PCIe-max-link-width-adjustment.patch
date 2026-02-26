@@ -17,7 +17,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
 
 --- a/drivers/pci/controller/pcie-mediatek-gen3.c
 +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -177,6 +177,7 @@ struct mtk_msi_set {
+@@ -185,6 +185,7 @@ struct mtk_msi_set {
   * @phy: PHY controller block
   * @clks: PCIe clocks
   * @num_clks: PCIe clocks count for this port
@@ -25,7 +25,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
   * @irq: PCIe controller interrupt number
   * @saved_irq_state: IRQ enable state saved at suspend time
   * @irq_lock: lock protecting IRQ register access
-@@ -197,6 +198,7 @@ struct mtk_gen3_pcie {
+@@ -205,6 +206,7 @@ struct mtk_gen3_pcie {
  	struct phy *phy;
  	struct clk_bulk_data *clks;
  	int num_clks;
@@ -33,7 +33,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  
  	int irq;
  	u32 saved_irq_state;
-@@ -299,6 +301,26 @@ static struct pci_ops mtk_pcie_ops = {
+@@ -312,6 +314,26 @@ static struct pci_ops mtk_pcie_ops = {
  	.write = mtk_pcie_config_write,
  };
  
@@ -60,7 +60,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  static int mtk_pcie_set_trans_table(struct mtk_gen3_pcie *pcie,
  				    resource_size_t cpu_addr,
  				    resource_size_t pci_addr,
-@@ -436,6 +458,16 @@ static int mtk_pcie_startup_port(struct
+@@ -449,6 +471,16 @@ static int mtk_pcie_startup_port(struct
  	val |= PCIE_RC_MODE;
  	writel_relaxed(val, pcie->base + PCIE_SETTING_REG);
  
@@ -77,7 +77,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	/* Set class code */
  	val = readl_relaxed(pcie->base + PCIE_PCI_IDS_1);
  	val &= ~GENMASK(31, 8);
-@@ -927,6 +959,10 @@ static int mtk_pcie_parse_port(struct mt
+@@ -940,6 +972,10 @@ static int mtk_pcie_parse_port(struct mt
  		return pcie->num_clks;
  	}
  

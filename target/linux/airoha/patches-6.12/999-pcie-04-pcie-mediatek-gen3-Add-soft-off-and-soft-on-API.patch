@@ -16,7 +16,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
 
 --- a/drivers/pci/controller/pcie-mediatek-gen3.c
 +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -140,6 +140,9 @@
+@@ -148,6 +148,9 @@
  /* Time in ms needed to complete PCIe reset on EN7581 SoC */
  #define PCIE_EN7581_RESET_TIME_MS	100
  
@@ -26,7 +26,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  struct mtk_gen3_pcie;
  
  enum mtk_gen3_pcie_flags {
-@@ -230,6 +233,7 @@ struct mtk_pcie_irq {
+@@ -238,6 +241,7 @@ struct mtk_pcie_irq {
   * @msi_sets: MSI sets information
   * @msi_group_type: PCIe controller MSI group type
   * @lock: lock protecting IRQ bit map
@@ -34,7 +34,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
   * @msi_irq_in_use: bit map for assigned MSI IRQ
   * @soc: pointer to SoC-dependent operations
   */
-@@ -259,6 +263,7 @@ struct mtk_gen3_pcie {
+@@ -267,6 +271,7 @@ struct mtk_gen3_pcie {
  	struct mtk_msi_set msi_sets[PCIE_MSI_SET_NUM];
  	enum mtk_msi_group_type msi_group_type;
  	struct mutex lock;
@@ -42,7 +42,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	DECLARE_BITMAP(msi_irq_in_use, PCIE_MSI_IRQS_NUM);
  
  	const struct mtk_gen3_pcie_pdata *soc;
-@@ -330,6 +335,11 @@ static void __iomem *mtk_pcie_map_bus(st
+@@ -343,6 +348,11 @@ static void __iomem *mtk_pcie_map_bus(st
  static int mtk_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
  				int where, int size, u32 *val)
  {
@@ -54,7 +54,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	mtk_pcie_config_tlp_header(bus, devfn, where, size);
  
  	return pci_generic_config_read32(bus, devfn, where, size, val);
-@@ -338,6 +348,11 @@ static int mtk_pcie_config_read(struct p
+@@ -351,6 +361,11 @@ static int mtk_pcie_config_read(struct p
  static int mtk_pcie_config_write(struct pci_bus *bus, unsigned int devfn,
  				 int where, int size, u32 val)
  {
@@ -66,7 +66,7 @@ Signed-off-by: Jianguo Zhang <jianguo.zhang@mediatek.com>
  	mtk_pcie_config_tlp_header(bus, devfn, where, size);
  
  	if (size <= 2)
-@@ -1559,6 +1574,94 @@ static int mtk_pcie_turn_off_link(struct
+@@ -1714,6 +1729,94 @@ static int mtk_pcie_turn_off_link(struct
  				   50 * USEC_PER_MSEC);
  }
  

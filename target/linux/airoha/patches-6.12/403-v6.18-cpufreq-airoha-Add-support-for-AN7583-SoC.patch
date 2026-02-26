@@ -16,14 +16,14 @@ Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
 
 --- a/drivers/cpufreq/airoha-cpufreq.c
 +++ b/drivers/cpufreq/airoha-cpufreq.c
-@@ -121,6 +121,7 @@ static struct platform_driver airoha_cpu
+@@ -125,6 +125,7 @@ static struct platform_driver airoha_cpu
  };
  
  static const struct of_device_id airoha_cpufreq_match_list[] __initconst = {
 +	{ .compatible = "airoha,an7583" },
  	{ .compatible = "airoha,en7581" },
+ 	{ .compatible = "airoha,an7581" },
  	{},
- };
 --- a/drivers/cpufreq/cpufreq-dt-platdev.c
 +++ b/drivers/cpufreq/cpufreq-dt-platdev.c
 @@ -104,6 +104,7 @@ static const struct of_device_id allowli
@@ -32,5 +32,5 @@ Signed-off-by: Viresh Kumar <viresh.kumar@linaro.org>
  static const struct of_device_id blocklist[] __initconst = {
 +	{ .compatible = "airoha,an7583", },
  	{ .compatible = "airoha,en7581", },
+ 	{ .compatible = "airoha,an7581", },
  
- 	{ .compatible = "allwinner,sun50i-h6", },
